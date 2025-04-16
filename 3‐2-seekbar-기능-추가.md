@@ -19,6 +19,7 @@ https://github.com/user-attachments/assets/93a1dc12-f19e-406a-a842-fefc26adb319
 
 
 상단 툴바 바로 밑으로 seekbar 이동. 커서를 따라 미리보기 이동 성공.
+
 Lrucache를 사용해서 미리보기 렌더링 속도 지연이 현저히 감소
 
 ## 추후 추가 예정
