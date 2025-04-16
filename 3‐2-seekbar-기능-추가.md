@@ -23,6 +23,16 @@ https://github.com/user-attachments/assets/93a1dc12-f19e-406a-a842-fefc26adb319
 * 재생 기능 추가를 위해 midi파일의 정보를 활용할 기능들 추가
 * 필기 기능 추가
 
+## 재생 기능에 대해 필요한 아이디어 추가
+
+<img width="350" alt="image" src="https://github.com/user-attachments/assets/4172f5cb-3604-41d2-82d6-059fc5b7a48a" />
+
+![image](https://github.com/user-attachments/assets/2c845646-9685-48d9-871b-16c0d04b9c50)
+
+![image](https://github.com/user-attachments/assets/116404ef-843c-49a7-9d27-0acf809abab4)
+
+-> 재생바로 현 상황 표기 외에 재생 버튼을 누른 직후 딜레이 설정 기능 및 싱크 조정 기능이 추가할 필요성을 느낌
+
 ### 재생 기능 개발을 위해 pdf-> midi파일 변환으로 연습용 파일 얻기
 
 * MuseScore
