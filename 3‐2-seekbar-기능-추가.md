@@ -23,6 +23,59 @@ https://github.com/user-attachments/assets/93a1dc12-f19e-406a-a842-fefc26adb319
 * 재생 기능 추가를 위해 midi파일의 정보를 활용할 기능들 추가
 * 필기 기능 추가
 
+## midi 파일을 활용할 예제 소스코드 공부
+* MediaPlayer를 이용 midi파일 로딩 기능
+
+```
+val mediaPlayer = MediaPlayer()
+mediaPlayer.setDataSource(midiFilePath) // 로컬 파일 경로
+mediaPlayer.prepare()
+mediaPlayer.start()
+```
+
+*총 재생시간 가져오기
+
+```
+val totalDuration = mediaPlayer.duration // 단위: ms
+```
+
+* 페이지 자동넘김 기본 예제
+
+```
+val pageCount = document!!.countPages()
+val pageDuration = totalDuration / pageCount // 각 페이지 당 시간 (ms)
+```
+
+* Handler coroutine을 통해 페이지 전환 예제
+
+```
+val handler = Handler(Looper.getMainLooper())
+var currentPage = 0
+
+val runnable = object : Runnable {
+    override fun run() {
+        if (currentPage < pageCount) {
+            viewPager.setCurrentItem(currentPage++, true)
+            handler.postDelayed(this, pageDuration.toLong())
+        }
+    }
+}
+
+handler.postDelayed(runnable, pageDuration.toLong())
+
+```
+
+* 재생 종료
+
+```
+mediaPlayer.setOnCompletionListener {
+    handler.removeCallbacks(runnable)
+    currentPage = 0
+}
+```
+
+-> 재생 기능에 있어서 싱크 조절 기능의 필요성이 생김( midi에 있는 총 재생 길이가 정확하지 않을 가능성이 존재함)
+
 ## 재생 기능에 대해 필요한 아이디어 추가
 
 <img width="350" alt="image" src="https://github.com/user-attachments/assets/4172f5cb-3604-41d2-82d6-059fc5b7a48a" />
